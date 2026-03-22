@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ukeplan</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="top">
+        <h1 class="title">Ukeplan</h1>
+        <p class="muted">En ting av gangen</p>
+      </header>
+
+      <section class="card card--highlight">
+        <div class="cardTop">
+          <h2 id="formTitle">Legg til aktivitet</h2>
+          <p id="editHint" class="muted hidden">
+            Du redigerer nå en aktivitet.
+          </p>
+        </div>
+
+        <form id="form" class="form">
+          <label>
+            Aktivitet
+            <input
+              id="title"
+              type="text"
+              placeholder="F.eks. Trening"
+              required
+            />
+          </label>
+
+          <label>
+            Dag
+            <select id="day">
+              <option>Mandag</option>
+              <option>Tirsdag</option>
+              <option>Onsdag</option>
+              <option>Torsdag</option>
+              <option>Fredag</option>
+              <option>Lørdag</option>
+              <option>Søndag</option>
+            </select>
+          </label>
+
+          <label>
+            Start
+            <input id="start" type="time" required />
+          </label>
+
+          <label>
+            Slutt
+            <input id="end" type="time" required />
+          </label>
+
+          <label class="pill">
+            <input id="important" type="checkbox" />
+            Viktig
+          </label>
+
+          <label>
+            Notat
+            <input
+              id="note"
+              type="text"
+              placeholder="Skriv et notat..."
+              autocomplete="off"
+            />
+          </label>
+
+          <button id="submitBtn" type="submit" class="primary">Legg til</button>
+          <button id="cancelBtn" type="button" class="ghost hidden">
+            Avbryt
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Filtrer og sorter</h2>
+
+        <div class="controls">
+          <label>
+            Dag
+            <select id="filterDay">
+              <option value="Alle">Alle dager</option>
+              <option>Mandag</option>
+              <option>Tirsdag</option>
+              <option>Onsdag</option>
+              <option>Torsdag</option>
+              <option>Fredag</option>
+              <option>Lørdag</option>
+              <option>Søndag</option>
+            </select>
+          </label>
+
+          <label class="pill">
+            <input id="filterImportant" type="checkbox" />
+            Kun viktige
+          </label>
+
+          <label>
+            Status
+            <select id="filterDone">
+              <option value="all">Alle</option>
+              <option value="done">Gjort</option>
+              <option value="notDone">Ikke gjort</option>
+            </select>
+          </label>
+
+          <label>
+            Sorter
+            <select id="sort">
+              <option value="timeAsc">Tid stigende</option>
+              <option value="timeDesc">Tid synkende</option>
+            </select>
+          </label>
+
+          <button id="clear" type="button" class="danger">Slett alle</button>
+        </div>
+
+        <div id="stats" class="stats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Aktiviteter</h2>
+        <ul id="list"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

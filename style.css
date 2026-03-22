@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #0b0d12;
+  color: #f2f2f2;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-size: 42px;
+  position: relative;
+  padding-left: 18px;
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 36px;
+  border-radius: 8px;
+  background: #3b82f6;
+}
+
+h2 {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+}
+
+.muted {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: #141826;
+  border: 1px solid #232a42;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+.card--highlight {
+  border: 1px solid #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.cardTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+}
+
+input,
+select {
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid #2c3557;
+  background: #0f1320;
+  color: #fff;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+button {
+  padding: 12px 14px;
+  border: none;
+  border-radius: 14px;
+  background: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.danger {
+  background: #ef4444;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid #2c3557;
+  color: #fff;
+}
+
+.ghost:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  align-items: end;
+}
+
+.pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid #2c3557;
+  background: #0f1320;
+  height: 46px;
+  font-weight: 650;
+  opacity: 0.95;
+}
+
+.pill input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+}
+
+.form .pill {
+  grid-column: span 2;
+}
+
+.form .primary {
+  grid-column: span 1;
+}
+
+.form .ghost {
+  grid-column: span 1;
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  align-items: end;
+}
+
+.stats {
+  margin-top: 14px;
+  opacity: 0.85;
+}
+
+#list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid #232a42;
+  background: #0f1320;
+  margin: 12px 0;
+}
+
+.meta {
+  opacity: 0.75;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.note {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #f9f9f9;
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.small {
+  background: #222b47;
+  border: 1px solid #2c3557;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.small:hover {
+  opacity: 0.9;
+}
+
+.small.danger {
+  background: #3a1720;
+  border: 1px solid #6b1d2f;
+}
+
+#list li.item.done {
+  background: #1b1f2e;
+  border-color: #1b1f2e;
+  opacity: 0.85;
+}
+
+#list li.item.done .meta {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+#list li.item:nth-child(odd) {
+  background: #11172a;
+}
+
+#list li.item:first-child {
+  outline: 2px solid rgba(59, 130, 246, 0.25);
+}
+
+#list li.item:last-child {
+  outline: 2px solid rgba(245, 158, 11, 0.25);
+}
+
+#list li:not(.muted):hover {
+  transform: translateY(-1px);
+  transition: transform 0.12s ease;
+}
+
+@media (max-width: 980px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form .pill {
+    grid-column: span 2;
+  }
+
+  .form .primary,
+  .form .ghost {
+    grid-column: span 1;
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cardTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
